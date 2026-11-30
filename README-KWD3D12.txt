@@ -1,4 +1,4 @@
-KWD3D12 1.0.0 - Direct3D 12 renderer path for Command & Conquer 3: Kane's Wrath 1.2
+KWD3D12 1.0.1 - Direct3D 12 renderer path for Command & Conquer 3: Kane's Wrath
 =================================================================================
 
 WHAT IT DOES
@@ -13,8 +13,11 @@ Whether it is faster on your PC depends on the machine and the graphics driver. 
 machines Direct3D 12 is faster at many small draw calls; on others it is slower.
 
 REQUIREMENTS
-- Kane's Wrath 1.2 (RetailExe\1.2\cnc3ep1.dat; the installer checks the exact executable and refuses
-  anything else, including the 1.3 community build; the 4 GB / Large Address Aware copy is accepted).
+- Kane's Wrath 1.2 (RetailExe\1.2\cnc3ep1.dat) from any store, or the 2025 update (1.3), with or
+  without the 4 GB / Large Address Aware patch. The layer uses no engine address, so any build of the
+  game works; the installer only says whether your exact build is one already tested. It installs into
+  RetailExe\1.2 (the engine mods use); for the base game on the 2025 update, pass
+  --path "<game folder>\RetailExe\1.3".
 - Windows 10 or 11 with a Direct3D 12 graphics driver.
 
 INSTALL

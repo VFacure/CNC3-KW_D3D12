@@ -14,7 +14,7 @@ Kane's Wrath edition of [TWD3D12](https://github.com/VFacure/CNC3-TW_D3D12), bui
 - **Your game stays your game.** It changes no game file, no saves, no replays and nothing in the simulation. The
   floating-point settings the game relies on are the same as under plain Direct3D 9 (tested).
 - **A switch, not a commitment.** Set `Enabled=0` in `KWD3D12.ini` for plain Direct3D 9 without uninstalling.
-- **A careful installer.** It checks your game, refuses anything it doesn't recognise, and won't overwrite another
+- **A careful installer.** It checks that the target is the game's executable, and won't overwrite another
   `d3d9.dll` such as ReShade or DXVK.
 - **Plays well with others.** Works on its own or together with the KWEngine engine improvements, installed in either
   order.
@@ -36,8 +36,11 @@ uninstall KWEngine first (the setup tells you).
 
 ## Compatibility
 
-- **Kane's Wrath 1.2** (`RetailExe\1.2\cnc3ep1.dat`), including the 4 GB (Large Address Aware) patched game. The 1.3
-  community build is not supported. The installer checks the exact game executable.
+- **Kane's Wrath 1.2** (retail, The First Decade, Origin, Steam) and the **2025 update, 1.3** (Steam, EA app),
+  including the 4 GB (Large Address Aware) patched game. The layer uses no engine address, so no exact game file is
+  required: the installer only notes whether your build is one already tested.
+- The setup installs into `RetailExe\1.2` (the engine mods use). For the base game on the 2025 update, run
+  `KWD3D12Setup.exe install --path "<game folder>\RetailExe\1.3"`.
 - **Windows 10 or 11** with a Direct3D 12 graphics driver. If D3D9On12 isn't available, the game quietly uses plain
   Direct3D 9.
 - Found a crash, a missing effect or wrong colours? Please open an issue.
@@ -51,13 +54,13 @@ uninstall KWEngine first (the setup tells you).
 
 ## For modders / building from source
 
-KWD3D12 is Windows' built-in D3D9On12 layer behind a small `d3d9.dll`, with a hash-gated installer and byte-exact
+KWD3D12 is Windows' built-in D3D9On12 layer behind a small `d3d9.dll`, with an installer that accepts any build of the game and a byte-exact
 uninstall, shipped separately from the KWEngine engine improvements.
 
 The source is **shared** with the Tiberium Wars package ([CNC3-TW_D3D12](https://github.com/VFacure/CNC3-TW_D3D12)):
 its `src` and `tests` are compiled here with `-DTWD_GAME_KW` (`src\twd3d12.h` there holds the game profile: names,
 executable, hash, version), from a checkout beside this one. The layer itself is renderer-level and game-independent;
-only the installer's hash gate, paths and names differ.
+only the installer's tested-build list, paths and names differ.
 
 - `.\build.ps1 [-Release]`: `build\d3d9.dll`, the tests, `build\KWD3D12Setup.exe`; package in `dist-dev\KWD3D12-<version>\`
   (with `-Release` also `dist\`, immutable). `build\SOURCE.txt` names the shared-source commit.
