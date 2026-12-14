@@ -15,15 +15,16 @@ machines Direct3D 12 is faster at many small draw calls; on others it is slower.
 REQUIREMENTS
 - Kane's Wrath 1.2 (RetailExe\1.2\cnc3ep1.dat) from any store, or the 2025 update (1.3), with or
   without the 4 GB / Large Address Aware patch. The layer uses no engine address, so any build of the
-  game works; the installer only says whether your exact build is one already tested. It installs into
-  RetailExe\1.2 (the engine mods use); for the base game on the 2025 update, pass
-  --path "<game folder>\RetailExe\1.3".
+  game works; the installer only says whether your exact build is one already tested.
 - Windows 10 or 11 with a Direct3D 12 graphics driver.
 
 INSTALL
 Close the game. Run KWD3D12Setup.exe and press I (or: KWD3D12Setup.exe install).
-It finds the game through the registry; otherwise pass --path "<Kane's Wrath folder>".
-- If no d3d9.dll is in the game's RetailExe\1.2 folder, it installs as d3d9.dll.
+It finds the game through the registry (or pass --path "<Kane's Wrath folder>") and installs into
+every build folder there: RetailExe\1.2 (the one mods use) and the 2025 update's RetailExe\1.3. To
+install into one folder only, pass that folder: --path "<Kane's Wrath folder>\RetailExe\1.3".
+In each folder:
+- If no d3d9.dll is there, it installs as d3d9.dll.
 - If KWEngine (the engine-improvements package) is installed, it installs as KWD3D12.dll
   and KWEngine loads it. You can install the two packages in either order.
 - If another d3d9.dll (ReShade, DXVK, ...) is there, it refuses and changes nothing.
